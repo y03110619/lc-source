@@ -1,0 +1,18 @@
+{
+  "_comment": "这是单条软件的格式模板，仅作参考，没有加入上面的 apps.json。真正添加时把下面整段复制进 apps.json 的 apps 数组里，并补全 iconURL / screenshotURLs。",
+
+  "beta": false,
+  "name": "GestaltEdit",
+  "bundleIdentifier": "me.ssus.gestaltedit1",
+  "developerName": "frs0n",
+  "subtitle": "iOS 27 MobileGestalt 编辑器",
+  "version": "2.3.1",
+  "versionDate": "2026-11-16T16:03:54Z",
+  "versionDescription": "修复手表弹窗；新增不支持系统提示页；仅 iOS/iPadOS 27+ 可在设备端编辑。",
+  "downloadURL": "https://gh-proxy.com/https://github.com/frs0n/GestaltEdit/releases/download/v2.3.1/GestaltEdit-v2.3.1-unsigned.ipa",
+  "localizedDescription": "可在 iPhone/iPad 上直接读取并修改 com.apple.MobileGestalt.plist：提供 Siri AI、灵动岛、操作按钮、Apple Pencil、全天候显示等预设，支持任意 CacheExtra 字段编辑，内置备份与恢复。",
+  "iconURL": "",
+  "tintColor": "6D5EF5",
+  "size": 7261456,
+  "screenshotURLs": []
+}
