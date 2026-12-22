@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>我的 LC 源</title>
+<style>
+  :root{
+    --bg:#0b0b0f; --card:#17171d; --card2:#1f1f27; --text:#f2f2f5;
+    --sub:#9a9aa6; --accent:#6d5ef5; --line:#2a2a33;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",PingFang SC,Microsoft YaHei,sans-serif;
+    min-height:100vh; padding:24px 16px 48px;
+  }
+  .wrap{max-width:720px;margin:0 auto}
+  header{margin-bottom:24px}
+  .badge{display:inline-block;font-size:12px;color:var(--accent);border:1px solid var(--accent);
+    border-radius:999px;padding:3px 10px;margin-bottom:12px}
+  h1{font-size:26px;margin-bottom:8px}
+  .desc{color:var(--sub);line-height:1.6}
+  .count{margin-top:10px;color:var(--sub);font-size:13px}
+  .grid{display:flex;flex-direction:column;gap:14px;margin-top:20px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;
+    display:flex;gap:14px;align-items:flex-start}
+  .icon{width:58px;height:58px;border-radius:15px;flex:0 0 58px;display:flex;align-items:center;
+    justify-content:center;font-size:24px;font-weight:700;color:#fff;background:var(--card2);
+    overflow:hidden}
+  .icon img{width:100%;height:100%;object-fit:cover}
+  .info{flex:1;min-width:0}
+  .title-row{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+  .name{font-size:17px;font-weight:600}
+  .ver{font-size:12px;color:var(--sub);white-space:nowrap}
+  .dev{font-size:12px;color:var(--sub);margin-top:2px}
+  .sub{font-size:13px;color:#c9c9d2;margin-top:6px;line-height:1.5}
+  .meta{display:flex;gap:14px;margin-top:10px;font-size:12px;color:var(--sub)}
+  .actions{margin-top:12px;display:flex;gap:10px}
+  button{background:var(--accent);color:#fff;border:0;border-radius:10px;padding:8px 14px;
+    font-size:13px;cursor:pointer}
+  button.secondary{background:var(--card2);color:var(--text);border:1px solid var(--line)}
+  .empty{text-align:center;padding:64px 20px;color:var(--sub)}
+  .empty .big{font-size:44px;margin-bottom:14px}
+  .empty p{line-height:1.7}
+  .err{background:#3a1b1b;border:1px solid #6b2b2b;color:#ffb4b4;border-radius:14px;
+    padding:16px;margin-top:20px;line-height:1.6;font-size:14px}
+  code{background:var(--card2);padding:2px 6px;border-radius:6px;font-size:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="badge">LiveContainer 源</span>
+    <h1 id="src-name">我的 LC 源</h1>
+    <p class="desc" id="src-desc">加载中…</p>
+    <div class="count" id="src-count"></div>
+  </header>
+  <div class="grid" id="grid"></div>
+</div>
+
+<script>
+function fmtSize(bytes){
+  if(!bytes) return "—";
+  if(bytes >= 1048576) return (bytes/1048576).toFixed(1) + " MB";
+  if(bytes >= 1024) return (bytes/1024).toFixed(0) + " KB";
+  return bytes + " B";
+}
+function fmtDate(d){
+  if(!d) return "";
+  const dt = new Date(d);
+  if(isNaN(dt)) return "";
+  return dt.toISOString().slice(0,10);
+}
+function el(tag, cls, text){
+  const e = document.createElement(tag);
+  if(cls) e.className = cls;
+  if(text != null) e.textContent = text;
+  return e;
+}
+
+function renderApp(app){
+  const card = el("div","card");
+  const icon = el("div","icon");
+  if(app.iconURL){
+    const img = document.createElement("img");
+    img.src = app.iconURL; img.alt = app.name;
+    img.onerror = () => { icon.textContent = (app.name||"?").slice(0,1); };
+    icon.appendChild(img);
+  } else {
+    icon.textContent = (app.name||"?").slice(0,1);
+  }
+  card.appendChild(icon);
+
+  const info = el("div","info");
+  const row = el("div","title-row");
+  row.appendChild(el("span","name", app.name));
+  row.appendChild(el("span","ver", "v" + app.version));
+  info.appendChild(row);
+  info.appendChild(el("div","dev", app.developerName || ""));
+  if(app.subtitle) info.appendChild(el("div","sub", app.subtitle));
+
+  const meta = el("div","meta");
+  meta.appendChild(el("span","", "大小：" + fmtSize(app.size)));
+  if(app.versionDate) meta.appendChild(el("span","", "更新：" + fmtDate(app.versionDate)));
+  info.appendChild(meta);
+
+  const actions = el("div","actions");
+  const copyBtn = el("button","", "复制 IPA 链接");
+  copyBtn.onclick = () => {
+    navigator.clipboard.writeText(app.downloadURL).then(() => {
+      copyBtn.textContent = "已复制 ✓";
+      setTimeout(() => copyBtn.textContent = "复制 IPA 链接", 1500);
+    });
+  };
+  actions.appendChild(copyBtn);
+  info.appendChild(actions);
+
+  card.appendChild(info);
+  return card;
+}
+
+function renderEmpty(){
+  const box = el("div","empty");
+  box.appendChild(el("div","big","📦"));
+  const p = el("p","","暂无应用，后续添加中。");
+  box.appendChild(p);
+  return box;
+}
+
+async function load(){
+  const grid = document.getElementById("grid");
+  try{
+    const res = await fetch("apps.json", { cache: "no-store" });
+    if(!res.ok) throw new Error("HTTP " + res.status);
+    const data = await res.json();
+
+    document.getElementById("src-name").textContent = data.name || "我的 LC 源";
+    document.getElementById("src-desc").textContent = data.description || "";
+    const apps = data.apps || [];
+    document.getElementById("src-count").textContent = "共 " + apps.length + " 个应用";
+
+    if(apps.length === 0){
+      grid.appendChild(renderEmpty());
+    } else {
+      apps.forEach(a => grid.appendChild(renderApp(a)));
+    }
+  }catch(err){
+    document.getElementById("src-desc").textContent = "";
+    const e = el("div","err");
+    e.innerHTML = "无法读取 <code>apps.json</code>。请通过 HTTP / 静态托管地址访问（例如 GitHub Pages），"
+      + "不要直接双击打开本地文件。<br>错误：" + (err.message || err);
+    document.querySelector(".wrap").appendChild(e);
+  }
+}
+load();
+</script>
+</body>
+</html>
