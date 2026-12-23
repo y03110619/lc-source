@@ -1,7 +1,16 @@
 # 我的 LC 源（LiveContainer / AltStore 风格源）
 
-一个空的 LiveContainer 应用源，结构已搭好，`apps.json` 里目前没有任何应用。
-之后你报一个软件，就按格式往 `apps.json` 里加一条；部署到网上后，手机端 LiveContainer 刷新即可看到。
+一个 LiveContainer 应用源，结构已搭好。之后你报一个软件，就按格式往 `apps.json` 里加一条；部署到网上后，手机端 LiveContainer 刷新即可看到。
+
+当前已收录（5 个，IPA 均留在作者 Release 上，本源不转存安装包，仅经公益代理中转）：
+
+| 应用 | 版本 | 开发者 | 用途 |
+| --- | --- | --- | --- |
+| GestaltEdit | 2.3.1 | frs0n | iOS 27 MobileGestalt 编辑器（Siri AI / 灵动岛 / 台前小窗） |
+| WQFiles | 0.9.90 | kolbicz | 文件浏览 · 数据管理 · 缓存清理（iOS 15–27） |
+| iPadn | 2.3.5 | mengangs | App Store 下载 · 历史版本降级 · TestFlight 下载 |
+| WQManager | 0.7.2 | hseons | 应用数据备份 · 恢复 · 缓存清理（iOS 26–27） |
+| Camlo | 1.3.5 | Kianuni | 动态锁屏壁纸工坊 |
 
 > 源格式为标准 AltSource / AltStore JSON，LiveContainer、SideStore、AltStore 均可识别。
 
