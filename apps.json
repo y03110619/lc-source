@@ -53,6 +53,38 @@
       "tintColor": "111111",
       "size": 50052300,
       "screenshotURLs": []
+    },
+    {
+      "beta": false,
+      "name": "WQManager",
+      "bundleIdentifier": "mumu.pduola.WQManager",
+      "developerName": "hseons",
+      "subtitle": "应用数据备份 · 恢复 · 缓存清理（iOS 26–27）",
+      "version": "0.7.2",
+      "versionDate": "2026-12-22T04:30:47Z",
+      "versionDescription": "新增「移动到…」「复制到…」、崩溃报告与备份变化提示；修复扫描失败原因说明与 iOS 27.3.1 名称解析；ldid 签名，App Group group.mumu.wqmanager。",
+      "downloadURL": "https://gh-proxy.com/https://github.com/hseons/WQManager/releases/download/v0.7.2/WQManager-0.7.2.ipa",
+      "localizedDescription": "免越狱的应用数据管理工具，可扫描各应用数据容器，备份 / 恢复应用数据（加密备份、支持 WiFi 传输）、清理缓存与临时文件、查找大文件与搜索文件。与 HDManager 共享备份格式；备份、清理前建议先关闭目标应用。",
+      "iconURL": "https://gh-proxy.com/https://raw.githubusercontent.com/hseons/WQManager/main/docs/images/icon.png",
+      "tintColor": "1F1F22",
+      "size": 1823141,
+      "screenshotURLs": []
+    },
+    {
+      "beta": false,
+      "name": "Camlo",
+      "bundleIdentifier": "com.kianuni.Camlo",
+      "developerName": "Kianuni",
+      "subtitle": "开幕 · 滑动解锁变身 + 动态锁屏壁纸工坊",
+      "version": "1.3.5",
+      "versionDate": "2026-12-12T13:40:42Z",
+      "versionDescription": "修复真机锁屏昼夜双生不随深色模式切换；合并 Light/Dark 状态树；修复工坊对调按钮；升级 120Hz 实时预览与 X-Ray 透视。",
+      "downloadURL": "https://gh-proxy.com/https://github.com/Kianuni/Camlo/releases/download/v1.3.5/Camlo_v1.3.5_Bilingual.ipa",
+      "localizedDescription": "零门槛动态锁屏壁纸工坊：一键上滑解锁变身、裸眼 3D 陀螺仪视差与昼夜双生动画，支持 120Hz 实时预览、X-Ray 透视与 .tendies 导出。设备端免电脑直写支持 iOS/iPadOS 26.0–27.3 beta 1；创作、预览与导出在所有版本可用。签名时请保留 App Group 权限。",
+      "iconURL": "https://gh-proxy.com/https://raw.githubusercontent.com/Kianuni/Camlo/main/PreviewIcon.png",
+      "tintColor": "6B4EFF",
+      "size": 9566762,
+      "screenshotURLs": []
     }
   ]
 }
