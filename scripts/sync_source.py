@@ -142,9 +142,9 @@ def sync_one(app: dict, rule: dict, logs: list) -> bool:
     new_date = rel["published_at"]
     new_tag = strip_v(rel["tag_name"])
 
-    # 版本/大小/链接都与当前一致则无需下载核对，直接跳过。
-    if (app.get("version") == new_tag and app.get("size") == new_size
-            and app.get("downloadURL") == new_url):
+    # 大小与链接都与当前一致则视为未更新，无需下载核对，直接跳过。
+    # 版本号不参与短路：避免 tag 与包内 CFBundleShortVersionString 不一致时误判。
+    if app.get("size") == new_size and app.get("downloadURL") == new_url:
         logs.append(f"  = {app['name']}: 已是最新 {new_tag}")
         return False
 
