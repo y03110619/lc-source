@@ -6,7 +6,7 @@
 
 | 应用 | 版本 | 开发者 | 用途 |
 | --- | --- | --- | --- |
-| GestaltEdit | 2.3.1 | frs0n | iOS 27 MobileGestalt 编辑器（Siri AI / 灵动岛 / 台前小窗） |
+| GestaltEdit | 3.0.2 | frs0n | iOS 27 MobileGestalt 编辑器（Siri AI / 灵动岛 / 台前小窗） |
 | WQFiles | 0.9.90 | kolbicz | 文件浏览 · 数据管理 · 缓存清理（iOS 15–27） |
 | iPadn | 2.3.5 | mengangs | App Store 下载 · 历史版本降级 · TestFlight 下载 |
 | WQManager | 0.7.2 | hseons | 应用数据备份 · 恢复 · 缓存清理（iOS 26–27） |
@@ -28,6 +28,10 @@ lc-source/
 ├── app.example.json     # 单条软件模板（格式参考，未加入主源）
 ├── index.html           # 网页预览页（浏览器打开可看源里有哪些应用）
 ├── README.md
+├── scripts/
+│   └── sync_source.py   # 自动同步最新 release 的脚本
+├── .github/workflows/
+│   └── sync-source.yml   # 每日定时同步工作流
 └── assets/
     ├── ipa/             # 可选：把本地 IPA 放这里，用相对路径引用
     └── icons/          # 可选：把图标放这里，用相对路径引用
@@ -134,6 +138,18 @@ livecontainer://source?url=https%3A%2F%2Fy03110619.github.io%2Flc-source%2Fapps.
 
 流程：核对最新版本 → 取 IPA 直链并套加速前缀 → 取字节大小 → 补全条目写进 `apps.json` → 推送仓库。
 GitHub Pages 一般自动更新，手机端刷新源即可看到。
+
+### 自动同步（GitHub Actions）
+
+仓库内自带工作流 `.github/workflows/sync-source.yml`，每天北京时间 06:30 自动跑一次 `scripts/sync_source.py`：
+
+- 查每个收录应用对应仓库的 latest release，按规则匹配 IPA 资产，下载解包核对主包名；
+- 回写 `apps.json` 的版本号、发布日期、字节大小与下载直链（仍套 `gh-proxy.com` 前缀，**不转存安装包**）；
+- 检测到更新就自动提交回 `main`，Pages 随后重建；无更新则不产生提交。
+
+自动跳过并在 Actions 日志告警的情况：latest 为预发布/草稿、资产匹配不唯一、**主包名发生变化**、下载核对失败。这些情况需人工确认后再收录。也可在仓库 **Actions** 页面手动触发一次。
+
+> 新增收录的应用，需在 `scripts/sync_source.py` 顶部的 `SYNC` 映射里补上 `owner / repo / 资产匹配规则`，否则该条只保留现有版本、不参与自动同步。
 
 ---
 
