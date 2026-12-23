@@ -17,7 +17,7 @@
       "versionDescription": "修复手表弹窗；新增不支持系统提示页；仅 iOS/iPadOS 27+ 可在设备端编辑。",
       "downloadURL": "https://gh-proxy.com/https://github.com/frs0n/GestaltEdit/releases/download/v2.3.1/GestaltEdit-v2.3.1-unsigned.ipa",
       "localizedDescription": "可在 iPhone/iPad 上直接读取并修改 com.apple.MobileGestalt.plist：提供 Siri AI、灵动岛、操作按钮、Apple Pencil、全天候显示等预设，支持任意 CacheExtra 字段编辑，内置备份与恢复。",
-      "iconURL": "",
+      "iconURL": "https://y03110619.github.io/lc-source/assets/icons/gestaltedit.png",
       "tintColor": "6D5EF5",
       "size": 7261456,
       "screenshotURLs": []
@@ -48,7 +48,7 @@
       "versionDate": "2026-11-23T15:22:43Z",
       "versionDescription": "修复 iOS 16/27 闪退与 iPadOS 导航异常；TestFlight 支持 Apple TV 多平台下载；可自定义 177 个商店地区；修复 FairPlay 解密误拒、登录 5020/2FA 与批量导入问题。未签名，需自用签名工具签名。",
       "downloadURL": "https://gh-proxy.com/https://github.com/mengangs/ipadn/releases/download/v2.3.5/iPadn-2.3.5-unsigned.ipa",
-      "localizedDescription": "用自己的 Apple 账号搜索、购买并下载已拥有的应用，可获取历史旧版本与 TestFlight 测试包（含 Apple TV），支持本机 FairPlay 解密、应用包管理与存储空间清理。原生客户端，未签名；标准版含实时活动与桌面小组件扩展，签名需 2 个 App ID。基于 GPL-2.0 开源，仅限个人备份与技术研究，与 Apple 无关，账号风险自担。",
+      "localizedDescription": "用自己的 Apple 账号搜索、购买并下载已拥有的应用，可获取历史旧版本与 TestFlight 测试包（含 Apple TV），支持本机 FairPlay 解密、应用包管理与存储空间清理。原生客户端，未签名；标准版含实时活动与桌面小组件扩展，签名需 2 个 App ID。另有 lite 精简版（仅 1 个 App ID、无实时活动与小组件），包名与标准版相同，安装会替换标准版，故不在本源并列收录。基于 GPL-2.0 开源，仅限个人备份与技术研究，与 Apple 无关，账号风险自担。",
       "iconURL": "https://gh-proxy.com/https://raw.githubusercontent.com/mengangs/ipadn/main/docs/images/icon.png",
       "tintColor": "111111",
       "size": 50052300,
