@@ -28,14 +28,14 @@
       "bundleIdentifier": "cz.kolbi.wqfiles",
       "developerName": "kolbicz",
       "subtitle": "文件浏览 · 数据管理 · 缓存清理（iOS 15–27）",
-      "version": "0.9.90",
-      "versionDate": "2026-12-22T12:24:13Z",
+      "version": "0.9.91",
+      "versionDate": "2026-12-23T14:59:39Z",
       "versionDescription": "磁盘占用饼图、导入合并文件夹、文本内搜索、紧凑列表；iOS 27.2+ 缓存与偏好目录重新可打开。",
-      "downloadURL": "https://gh-proxy.com/https://github.com/kolbicz/WQFiles/releases/download/v0.9.90/WQFiles.ipa",
+      "downloadURL": "https://gh-proxy.com/https://github.com/kolbicz/WQFiles/releases/download/v0.9.91/WQFiles.ipa",
       "localizedDescription": "文件浏览器、应用数据管理器与缓存清理器，支持 iOS 15–27。基于 worse_query / hotd0g 沙箱访问，免越狱、无内核漏洞：浏览各应用数据容器、App Group、扩展与守护进程容器；编辑 plist / 十六进制 / SQLite；打包解压 ZIP；备份恢复应用数据；清理单个应用缓存；支持快捷指令与局域网网页共享。",
       "iconURL": "https://gh-proxy.com/https://raw.githubusercontent.com/kolbicz/WQFiles/main/icons/AppIcon1024.png",
       "tintColor": "1E8FC7",
-      "size": 4304521,
+      "size": 4370774,
       "screenshotURLs": []
     },
     {
